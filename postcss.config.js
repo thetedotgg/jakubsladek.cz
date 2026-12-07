@@ -3,11 +3,11 @@ export default {
     '@tailwindcss/postcss': {},
     ...(process.env.NODE_ENV === 'production' ? {
       cssnano: {
-        preset: ['default', {
+        options: {
           discardComments: {
             removeAll: true,
           },
-        }],
+        },
       },
     } : {}),
   },

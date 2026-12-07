@@ -51,6 +51,15 @@
   @apply bg-gray-800;
 }
 
+/* Tmavší červená než logo YouTube, aby bílý text měl kontrast aspoň 4.5 : 1 */
+.btn-youtube {
+  background-color: #cc0000;
+}
+
+.btn-youtube:hover {
+  box-shadow: 0 0 15px rgba(204, 0, 0, 0.45);
+}
+
 /* Icon within buttons */
 .btn-icon {
   @apply w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3;

@@ -28,7 +28,7 @@ Welcome to my corner of the web! This is the source code for my professional por
 
 1. Clone the repository
 ```bash
-git clone https://github.com/excap3r/jakubsladek.cz.git
+git clone https://github.com/thetedotgg/jakubsladek.cz.git
 cd jakubsladek.cz
 ```
 
@@ -73,3 +73,12 @@ Feel free to reach out if you have any questions or just want to connect!
 ---
 
 Made with ❤️ by Jakub Sládek
+## 🚢 Deploy (QXP)
+
+```bash
+bash deploy/release.sh preview      # https://jakubsladek-next.qxp1.com (noindex)
+bash deploy/release.sh production   # https://jakubsladek.cz (only with owner approval)
+```
+
+The script builds `dist/` locally (Node 24), builds a pinned nginx image on the server and
+updates its own Coolify service. Preview adds `X-Robots-Tag: noindex, nofollow` and a noindex meta tag.

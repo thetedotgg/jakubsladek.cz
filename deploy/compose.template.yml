@@ -1,0 +1,42 @@
+# Coolify služba (raw compose) pro web jakubsladek.cz. Zástupné hodnoty doplní server-release.py:
+# __IMAGE__ (sha256 obrazu), __NAME__ (název routerů a služby Traefiku) a __RULE__ (pravidlo Host).
+# DNS ani certifikáty se nemění: náhled pokrývá wildcard *.qxp1.com, produkci origin certifikát
+# jakubsladek.cz v /data/coolify/proxy/certs. Žádná tajemství ani svazky.
+services:
+  web:
+    image: __IMAGE__
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - '8080'
+    mem_limit: 48m
+    cpus: 0.25
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/healthz']
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    networks:
+      - coolify
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.services.__NAME__.loadbalancer.server.port=8080
+      - traefik.http.routers.__NAME__.rule=__RULE__
+      - traefik.http.routers.__NAME__.entrypoints=https
+      - traefik.http.routers.__NAME__.service=__NAME__
+      - traefik.http.routers.__NAME__.tls=true
+      - traefik.http.routers.__NAME__-http.rule=__RULE__
+      - traefik.http.routers.__NAME__-http.entrypoints=http
+      - traefik.http.routers.__NAME__-http.service=__NAME__
+networks:
+  coolify:
+    external: true
+    name: coolify
