@@ -1,6 +1,6 @@
 # Jakub Sládek
 
-> Context engineer and full stack developer from Czechia. Builds software with AI agents (Claude Code in T3 Code). Czech version: https://jakubsladek.cz/cs/
+> Context engineer and full stack developer from Czechia. Builds software with AI agents (Claude Code in T3 Code). Czech version: https://jakubsladek.cz/ (English: https://jakubsladek.cz/en/)
 
 ## Projects
 

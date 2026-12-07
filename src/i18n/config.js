@@ -4,13 +4,13 @@
  */
 
 export const i18nConfig = {
-    defaultLocale: 'en',
-    locales: ['en', 'cs'],
+    defaultLocale: 'cs',
+    locales: ['cs', 'en'],
 
     // URL path prefixes — default locale has no prefix (served at root)
     pathMap: {
-        en: '',
-        cs: '/cs',
+        cs: '',
+        en: '/en',
     },
 
     // <html lang="..."> values

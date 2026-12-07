@@ -5,6 +5,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Jazyk: čeština je výchozí na /. Prohlížeč bez češtiny i slovenštiny jde při prvním vstupu
+         na /en/; ruční volba přepínačem se pamatuje. Roboty a přechody v rámci webu se nepřesměrovávají. -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            document.addEventListener('click', function (e) {
+                var a = e.target && e.target.closest && e.target.closest('[data-lang-switch]');
+                if (!a) return;
+                try { localStorage.setItem('lang', root.lang === 'cs' ? 'en' : 'cs'); } catch (err) { }
+            });
+            if (root.lang !== 'cs' || location.pathname !== '/') return;
+            var choice = null;
+            try { choice = localStorage.getItem('lang'); } catch (err) { }
+            if (choice !== 'cs' && choice !== 'en') {
+                if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+                try { if (document.referrer && new URL(document.referrer).origin === location.origin) return; } catch (err) { }
+                var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).filter(Boolean);
+                if (!langs.length) return;
+                choice = langs.some(function (l) { return /^(cs|sk)(-|$)/i.test(l); }) ? 'cs' : 'en';
+            }
+            if (choice === 'en') location.replace('/en/' + location.search + location.hash);
+        })();
+    </script>
+
     <!-- Primary Meta Tags -->
     <title data-i18n="meta.title">Jakub Sládek | Context Engineer & Full Stack Developer</title>
     <meta name="description" data-i18n-content="meta.description"
@@ -205,7 +229,7 @@
                                 class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
                                 data-i18n="nav.contact">Contact</a>
                             <!-- Language Switcher (Desktop) -->
-                            <a href="/cs/" data-i18n-href="lang.switch_url" data-lang-switch
+                            <a href="/en/" data-i18n-href="lang.switch_url" data-lang-switch
                                 class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 inline-flex items-center gap-1.5"
                                 data-i18n-aria-label="lang.switch_aria" aria-label="Přepnout do češtiny"><span
                                     data-i18n="lang.switch_flag"><svg xmlns="http://www.w3.org/2000/svg"
@@ -261,7 +285,7 @@
                         class="block text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 px-3 py-3 rounded-lg text-base font-medium transition-colors duration-200"
                         data-i18n="nav.contact">Contact</a>
                     <!-- Language Switcher (Mobile) -->
-                    <a href="/cs/" data-i18n-href="lang.switch_url" data-lang-switch
+                    <a href="/en/" data-i18n-href="lang.switch_url" data-lang-switch
                         class="inline-flex items-center justify-center gap-1.5 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 px-3 py-3 rounded-lg text-base font-medium transition-colors duration-200"
                         data-i18n-aria-label="lang.switch_aria" aria-label="Přepnout do češtiny"><span
                             data-i18n="lang.switch_flag"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"

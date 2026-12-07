@@ -133,7 +133,7 @@ done
 # Ověření indexace na veřejné adrese (přes Cloudflare).
 fetch -o "$CTX/version.json" "$URL/version.json"
 grep -q "\"env\":\"$TARGET\"" "$CTX/version.json" || fail "version.json nemá env $TARGET"
-for path in / /cs/; do
+for path in / /en/; do
   code="$(fetch -D "$CTX/headers" -o "$CTX/page.html" -w '%{http_code}' "$URL$path" || true)"
   [ "$code" = 200 ] || fail "$URL$path vrací HTTP $code"
   if [ "$TARGET" = production ]; then
@@ -146,6 +146,12 @@ for path in / /cs/; do
   fi
   echo "ok $URL$path: HTTP $code, $(grep -i '^x-robots-tag' "$CTX/headers" | tr -d '\r' || echo 'bez X-Robots-Tag')"
 done
+
+# Stará česká verze /cs/ vede trvale na kořen (čeština je výchozí od 2026-12).
+cs="$(fetch -o /dev/null -w '%{http_code} %{redirect_url}' "$URL/cs/" || true)"
+if [ "$cs" = "301 $URL/" ]; then echo "ok $URL/cs/: 301 na $URL/"
+elif [ "$ROLLBACK" = 1 ]; then echo "pozor: $URL/cs/ vrací '$cs' (návrat na verzi před češtinou na kořeni)"
+else fail "$URL/cs/ nepřesměrovává 301 na $URL/ (vrací '$cs')"; fi
 
 code="$(fetch -o "$CTX/robots.txt" -w '%{http_code}' "$URL/robots.txt" || true)"
 [ "$code" = 200 ] || fail "$URL/robots.txt vrací HTTP $code"

@@ -71,6 +71,6 @@
     "schema.worksFor": "Independent Context Engineer & Developer",
     "lang.switch_flag": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600' class='w-5 h-3.5 rounded-sm shadow-sm'><rect width='900' height='600' fill='#d7141a'/><rect width='900' height='300' fill='#fff'/><path d='M 0,0 450,300 0,600 z' fill='#11457e'/></svg>",
     "lang.switch_label": "CS",
-    "lang.switch_url": "/cs/",
+    "lang.switch_url": "/",
     "lang.switch_aria": "Přepnout do češtiny"
 }

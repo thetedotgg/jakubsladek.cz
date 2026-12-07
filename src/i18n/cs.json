@@ -71,6 +71,6 @@
     "schema.worksFor": "Nezávislý Context Engineer & Developer",
     "lang.switch_flag": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' class='w-5 h-3.5 rounded-sm shadow-sm'><clipPath id='s'><rect width='60' height='30'/></clipPath><g clip-path='url(#s)'><rect width='60' height='30' fill='#012169'/><path d='M 0,0 60,30 M 60,0 0,30' stroke='#fff' stroke-width='6'/><path d='M 0,0 60,30 M 60,0 0,30' stroke='#C8102E' stroke-width='4' clip-path='url(#s)'/><path d='M 30,0 v30 M 0,15 h60' stroke='#fff' stroke-width='10'/><path d='M 30,0 v30 M 0,15 h60' stroke='#C8102E' stroke-width='6'/></g></svg>",
     "lang.switch_label": "EN",
-    "lang.switch_url": "/",
+    "lang.switch_url": "/en/",
     "lang.switch_aria": "Switch to English"
 }
