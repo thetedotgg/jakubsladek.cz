@@ -6,7 +6,7 @@
 
 - [5D.wiki](https://5d.wiki/): encyclopedia of Ivanka Adamcová's teaching, over 7,000 questions and answers with an AI assistant that shows its sources
 - [ivankovci.cz](https://ivankovci.cz/): website of the Ivankovci association, Ivanka's library and community
-- [mocnice.cz](https://mocnice.cz/): Czech transformation platform; Jakub built the backend (accounts, lesson access, orders, content management)
+- [mocnice.cz](https://mocnice.cz/): Czech transformation platform; Jakub builds the backend (accounts, lesson access, orders, content management)
 - [thetasigma.io](https://thetasigma.io/): practical AI experiments, projects and guides
 - [QXP Space](https://qxpspace.com/): personal retro-futuristic hub
 - [rozhybejfoto.cz](https://rozhybejfoto.cz/): archived demo of a photo-to-video AI service

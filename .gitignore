@@ -57,3 +57,5 @@ TASKLIST.md
 CHANGELOG.md
 
 .agent/
+# Python
+__pycache__/
