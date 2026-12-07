@@ -144,14 +144,23 @@ for path in / /en/; do
     grep -qi '^x-robots-tag:.*noindex' "$CTX/headers" || fail "$URL$path nemá hlavičku X-Robots-Tag noindex"
     grep -q 'content="noindex, nofollow"' "$CTX/page.html" || fail "$URL$path nemá v HTML noindex"
   fi
-  echo "ok $URL$path: HTTP $code, $(grep -i '^x-robots-tag' "$CTX/headers" | tr -d '\r' || echo 'bez X-Robots-Tag')"
+  lang="$(sed -n 's/.*<html lang="\([a-z]*\)".*/\1/p' "$CTX/page.html" | head -1)"
+  if [ "$path" = / ]; then root_lang="$lang"; else en_lang="$lang"; fi
+  echo "ok $URL$path: HTTP $code, lang=$lang, $(grep -i '^x-robots-tag' "$CTX/headers" | tr -d '\r' || echo 'bez X-Robots-Tag')"
 done
 
-# Stará česká verze /cs/ vede trvale na kořen (čeština je výchozí od 2026-12).
-cs="$(fetch -o /dev/null -w '%{http_code} %{redirect_url}' "$URL/cs/" || true)"
-if [ "$cs" = "301 $URL/" ]; then echo "ok $URL/cs/: 301 na $URL/"
-elif [ "$ROLLBACK" = 1 ]; then echo "pozor: $URL/cs/ vrací '$cs' (návrat na verzi před češtinou na kořeni)"
-else fail "$URL/cs/ nepřesměrovává 301 na $URL/ (vrací '$cs')"; fi
+# Čeština je výchozí na / (od 2026-12): /en/ je angličtina a stará česká verze /cs/ vede 301 na /.
+# Návrat na verzi před touto změnou (/ anglicky) to jen nahlásí.
+if [ "$root_lang" = cs ]; then
+  [ "$en_lang" = en ] || fail "$URL/en/ nemá <html lang=\"en\"> (má '$en_lang')"
+  cs="$(fetch -o /dev/null -w '%{http_code} %{redirect_url}' "$URL/cs/" || true)"
+  [ "$cs" = "301 $URL/" ] || fail "$URL/cs/ nepřesměrovává 301 na $URL/ (vrací '$cs')"
+  echo "ok $URL/cs/: 301 na $URL/"
+elif [ "$ROLLBACK" = 1 ]; then
+  echo "pozor: $URL/ má lang='$root_lang' (návrat na verzi před češtinou na kořeni)"
+else
+  fail "$URL/ nemá <html lang=\"cs\"> (má '$root_lang')"
+fi
 
 code="$(fetch -o "$CTX/robots.txt" -w '%{http_code}' "$URL/robots.txt" || true)"
 [ "$code" = 200 ] || fail "$URL/robots.txt vrací HTTP $code"
