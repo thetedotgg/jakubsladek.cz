@@ -1,5 +1,6 @@
 # Coolify služba (raw compose) pro web jakubsladek.cz. Zástupné hodnoty doplní server-release.py:
 # __IMAGE__ (sha256 obrazu), __NAME__ (název routerů a služby Traefiku) a __RULE__ (pravidlo Host).
+# HTTP router (:80) slouží jen pro kontrolu originu přes curl --resolve; veřejný HTTP přesměrovává Cloudflare na HTTPS.
 # DNS ani certifikáty se nemění: náhled pokrývá wildcard *.qxp1.com, produkci origin certifikát
 # jakubsladek.cz v /data/coolify/proxy/certs. Žádná tajemství ani svazky.
 services:
